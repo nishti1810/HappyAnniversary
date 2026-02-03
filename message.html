@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A message for my baby</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Playwrite+NZ+Basic:wght@100..400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="message-page">
+
+    <div class="message-box">
+        <h1 style="font-family: var(--romantic-font); color: #e15282; font-size: 3rem; margin-bottom: 20px;">To My
+            Babyyy...</h1>
+        <p>
+            Happyyy 4th anniversary myyy cutieepiee❤️❤️🫂🫂😘😘 all these years with you have really been a blessing. 4
+            varsha kashe gele kalla pn nahi..tujhyasobat astana nehmich time kasa jato kalat nahi. Dar varshich aplya
+            relationship madhe kahi na kahi improvement hotech jasa adhi tujha ghari kalla tyanni approve kela hyaveli
+            mummyla kalla tine pn approve kela i really pray ki nehmich asach hvava nehmi aplyat saglya goshti changlya
+            rahavyat and apla ani aplya relationship cha nehmi progress vhava. And ofc, everyday i will always love you
+            more than the day before .I will always cherish all the moments we have spent together🥺🫂.</p>
+        <p>I really appreciate you for whatever good changes you are bringing in yourself for us tu je kay efforts
+            ghetos mi sagle nehmi notice karte te kadhich waste nahi janar ani tula kadhich unappreciated nahi vatu
+            denar. I value everything that we had, we are building and what we will have. I never want to lose you or be
+            away from you at any point of time. Ata jr saglya goshtii changlya hotate tr majhi hich iccha e ki kontich
+            goshta aplyat bighdayla nako e na apla prem kadhi kami hoila pahije. Ik tu nehmich majhyasathi aschil ani
+            kaayam asach raha. I love you the mosssstttt myy chinuu🥺💓.</p>
+        <p>Majhi sagli future chi svapna let that be about our careers or about our cute little family ti sagli mala
+            tujhyasobat purna karaychi ahet. I am manifesting a very healthy and forever kind of relationship with you
+            and YOU REALLY COMPLETE ME 🫂💗 be mine forever. Stay loyal to me forever and love me forever. Looking
+            forward to celebrating all anniversaries with you 🫂💓.</p>
+        <p>I dont say this often but #NISHTI forever 😭🫶</p>
+        <p style="font-family: var(--romantic-font); font-size: 2rem;">I love you always💓</p>
+        <div style="text-align: right; margin-top: 20px;">
+            <p style="font-family: var(--romantic-font); font-size: 1.5rem;">Your Srushtyaa 😘🫂</p>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="finger-hearts.png" alt="Finger Hearts"
+                style="max-width: 300px; width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(225, 82, 130, 0.5));">
+        </div>
+
+        <a href="index.html" class="btn" style="margin-top: 30px; font-size: 1rem; padding: 10px 25px;">Back </a>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div id="pageTransition" class="page-transition active">
+        <div class="transition-heart">💗</div>
+    </div>
+
+    <!-- Container for floating hearts -->
+    <div id="heart-container"></div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+
+            document.getElementById('heart-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Fade out page transition on load
+        window.addEventListener('load', () => {
+            const transition = document.getElementById('pageTransition');
+            setTimeout(() => {
+                transition.classList.add('fade-out');
+            }, 300);
+
+            setTimeout(() => {
+                transition.remove();
+            }, 3200);
+        });
+    </script>
+
+</body>
+
+</html>

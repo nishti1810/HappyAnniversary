@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary my Chinu</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <h1>Happy 4 to us, my love !!</h1>
+        <img src="avocado.png" alt="You complete me" class="avocado-img">
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <h2 class="timeline-title">Our love story 🫶</h2>
+        <div class="timeline">
+            <!-- Item 1 -->
+            <div class="container left">
+                <div class="content">
+                    <span class="date">10/07/2021</span>
+                    <p>The first awkward conversation on your birthday 😅</p>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="container right">
+                <div class="content">
+                    <span class="date">18/08/2021</span>
+                    <p>You confessing about having a crush on me 🥰</p>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="container left">
+                <div class="content">
+                    <span class="date">15/11/2021</span>
+                    <p>Making you say i love you 😭👉👈</p>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="container right">
+                <div class="content">
+                    <span class="date">04/02/2022</span>
+                    <p>Confessing my feelings 💓</p>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="container left">
+                <div class="content">
+                    <span class="date">04/02/2022 onwards</span>
+                    <p>Together for life ♾️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anniversary Message Section -->
+    <section class="anniversary-message">
+        <h2 style="font-family: 'Dancing Script', cursive;">My heartfelt message for you on this special day</h2>
+        <br>
+        <button onclick="navigateWithTransition()" class="btn" style="cursor: pointer;">View Message 💗</button>
+    </section>
+
+    <!-- Page Transition Overlay -->
+    <div id="pageTransition" class="page-transition">
+        <div class="transition-heart">💗</div>
+    </div>
+
+    <script>
+        const hero = document.getElementById('hero');
+        let lastLeft = -1;
+
+        function createHeroHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('hero-heart');
+            heart.innerHTML = '❤️';
+
+            // Avoid clustering by ensuring new heart is at least 15% away from last heart
+            let left;
+            do {
+                left = Math.random() * 90 + 5; // 5% to 95%
+            } while (lastLeft !== -1 && Math.abs(left - lastLeft) < 15);
+
+            lastLeft = left;
+
+            heart.style.left = left + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+
+            hero.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Pop hearts randomly
+        setInterval(createHeroHeart, 600);
+
+        // Scroll reveal animation for timeline cards
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.container').forEach(container => {
+            revealObserver.observe(container);
+        });
+
+        function navigateWithTransition() {
+            const transition = document.getElementById('pageTransition');
+            transition.classList.add('active');
+
+            setTimeout(() => {
+                window.location.href = 'message.html';
+            }, 2800);
+        }
+    </script>
+
+</body>
+
+</html>
